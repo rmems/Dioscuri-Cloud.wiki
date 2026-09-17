@@ -173,12 +173,21 @@ sequenceDiagram
 | `telemetry_source` | [docs/schemas/experiment-manifest.md:21](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/schemas/experiment-manifest.md) | Label for SAAQ telemetry (e.g., `synthetic`, `csv_re4`) aligned with `corinth-canal`. |
 | `glrt-` | [docs/gitlab/setup.md:31-40](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/gitlab/setup.md) | Prefix for GitLab runner registration tokens used in the secondary CI pipeline. |
 | `saaq_version` | [docs/schemas/experiment-manifest.md:20](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/schemas/experiment-manifest.md) | SAAQ version/rule family identifier (e.g., `saaq_v1_5`). |
+| `agoge-forger` | [README.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) | `rmems/agoge-forger` — the training implementation repo (Typer CLI `agoge`; TRL SFTTrainer + PEFT + bitsandbytes QLoRA). Dioscuri-Cloud orchestrates it in the cloud but owns no training code. |
+| `training/docker/` | [training/docker/Dockerfile](https://github.com/rmems/Dioscuri-Cloud/blob/main/training/docker/Dockerfile) | Pinned CUDA training image (`nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04`, torch 2.4.1 cu124). No weights baked in; built locally, pushed to ECR. |
+| `training_node` | [terraform/modules/training_node/README.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/terraform/modules/training_node/README.md) | Terraform module: bounded AWS GPU EC2 instance + instance profile. `instance_count` defaults to 0 (fail-closed), max 2. |
+| `training_execution` | [terraform/modules/training_execution/README.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/terraform/modules/training_execution/README.md) | Terraform module: SageMaker execution role + ECR image repository (immutable tags, scan-on-push). |
+| `aws-training` env | [terraform/envs/aws-training/README.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/terraform/envs/aws-training/README.md) | Terraform env: private versioned S3 training bucket + unattached least-privilege `training/*` IAM policy. Code on `main`, not applied. |
+| `metrics.json` | [docs/training/artifact-layout.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/training/artifact-layout.md) | Per-run metrics file (`training/logs/<run_id>/metrics.json`) with `run_id`, `final_step`, `final_loss`, `wall_time_seconds` — required for a run to be comparable from stored artifacts. |
+| `index.json` | [docs/training/artifact-layout.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/training/artifact-layout.md) | Optional append-only per-bucket run index (`training/manifests/index.json`); single-writer, rebuildable from per-run manifests. |
+| `training-bootstrap.sh` | [docs/training/bootstrap.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/training/bootstrap.md) | One-script fail-closed AWS training preflight: HCP auth → AWS identity → S3 probe → image check → optional GPU dry-run. Provisions nothing. |
+| `azure-oidc-preflight.yml` | [.github/workflows/azure-oidc-preflight.yml](https://github.com/rmems/Dioscuri-Cloud/blob/main/.github/workflows/azure-oidc-preflight.yml) | Manual-dispatch workflow proving GitHub Actions → Azure OIDC auth without deploying/mutating any Azure resource. |
 
 **Sources:** [terraform/envs/oracle-dev/main.tf:14-15](https://github.com/rmems/Dioscuri-Cloud/blob/main/terraform/envs/oracle-dev/main.tf), [docs/hcp/workspaces.md:67-72](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/hcp/workspaces.md), [docs/schemas/experiment-manifest.md:14-33](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/schemas/experiment-manifest.md), [docs/gitlab/setup.md:20-40](https://github.com/rmems/Dioscuri-Cloud/blob/main/docs/gitlab/setup.md)
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `b3f3b6c`*
+*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `fe20c7e`*
 *DeepWiki: https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main*

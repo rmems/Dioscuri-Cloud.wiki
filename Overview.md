@@ -2,10 +2,12 @@
 
 Hub map for the **Dioscuri-Cloud** GitHub wiki.
 
+> Dioscuri-Cloud is the cloud ops layer for AI model training setup on student/free cloud credits: object storage, a CUDA training image, GPU nodes, managed training jobs (SageMaker / Azure ML), cost tracking, and an HCP Terraform control plane. Training *implementation* lives in [`rmems/agoge-forger`](https://github.com/rmems/agoge-forger); this repo owns reproducible cloud infra, runbooks, and experiment records. The training path is infra-first readiness as of 2026-09-16 — code-complete on `main` but not applied; no live run has occurred.
+
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/Dioscuri-Cloud |
-| **Package tip** | `b3f3b6c` |
+| **Package tip** | `fe20c7e` |
 | **DeepWiki** | [Devin DeepWiki](https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main) @ `b3f3b6c8` |
 | **Maintained by** | Grok Build: Grok 4.5 (high) |
 
@@ -27,7 +29,7 @@ Cloud operations layer for SAAQ / MoE smoke tests across free and student cloud 
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Devin DeepWiki (`b3f3b6c8`) · package tip `b3f3b6c`*
+*Sources: Devin DeepWiki (`b3f3b6c8`) · package tip `fe20c7e`*
 *DeepWiki: https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main*

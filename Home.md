@@ -1,10 +1,10 @@
 # Dioscuri-Cloud
 
-Cloud ML infrastructure lab for SAAQ experiments, MoE smoke tests, cost tracking, provider evaluations, and runbooks. Ops layer for cloud credits — core SAAQ lives in `rmems/corinth-canal`.
+Cloud AI training setup lab: object storage, CUDA training image, GPU nodes, managed training jobs (SageMaker / Azure ML), cost tracking, and an HCP Terraform control plane. Training implementation lives in `rmems/agoge-forger` — this repo owns the cloud infra, runbooks, and experiment records. Also: SAAQ experiment ops (core SAAQ lives in `rmems/corinth-canal`), cost tracking, provider evaluations, and runbooks.
 
 | | |
 |--|--|
-| **Tip (main)** | `b3f3b6c` |
+| **Tip (main)** | `fe20c7e` |
 | **DeepWiki commit** | `b3f3b6c8` · 2026-07-07T15:16:06.975181 |
 | **Repo** | https://github.com/rmems/Dioscuri-Cloud |
 | **Live wiki** | https://github.com/rmems/Dioscuri-Cloud/wiki |
@@ -15,7 +15,7 @@ Cloud ML infrastructure lab for SAAQ experiments, MoE smoke tests, cost tracking
 
 - **Maintained by:** Grok Build: Grok 4.5 (high)
 - **Primary outline source:** Devin DeepWiki (Devin AI) — exported and mirrored into this GitHub wiki
-- **Package source of truth:** https://github.com/rmems/Dioscuri-Cloud @ `b3f3b6c`
+- **Package source of truth:** https://github.com/rmems/Dioscuri-Cloud @ `fe20c7e`
 
 ## Start Here
 
@@ -80,14 +80,14 @@ See [Getting Started style overview](1-Dioscuri-Cloud-Overview) and [Cost Ledger
 
 ## Sources
 
-- Package: https://github.com/rmems/Dioscuri-Cloud @ `b3f3b6c`
-- Devin DeepWiki: `rmems/Dioscuri-Cloud` branch `main`, generated `2026-07-07T15:16:06.975181` from `b3f3b6c8`
+- Package: https://github.com/rmems/Dioscuri-Cloud @ `fe20c7e`
+- Devin DeepWiki: `rmems/Dioscuri-Cloud` branch `main`, generated `2026-07-07T15:16:06.975181` from `b3f3b6c8` (mirror of an older tree; content refreshed to tip `fe20c7e` on 2026-09-16)
 - DeepWiki UI: https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main
 - Conventions: project `llm-wiki-skill` + `SCHEMA.md`
 - Mirrored by: Grok Build: Grok 4.5 (high)
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Devin DeepWiki · package tip `b3f3b6c`*
+*Sources: Devin DeepWiki · refreshed to package tip `fe20c7e`*

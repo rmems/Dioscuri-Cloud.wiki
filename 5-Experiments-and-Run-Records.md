@@ -98,6 +98,22 @@ For details, see **[No-GPU Object Storage Smoke Test](5.3-No-GPU-Object-Storage-
 Before any GPU-based SAAQ run, a readiness checklist must be satisfied. This includes local baselines, cost estimates, and SKU selection [README.md:65-66](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md).
 For details, see **[GPU Smoke-Test Readiness and Teardown Runbooks](5.2-GPU-Smoke-Test-Readiness-and-Teardown-Runbooks)**.
 
+### AWS SageMaker Training Smoke — Readiness Record (2026-09)
+
+`experiments/aws/sagemaker-training-smoke.md` (2026-09-07) is a **readiness record for the AWS training-job path**, not a completed run. Status: **BLOCKED — sibling PRs on `main`; nothing applied; no spend.** GitHub issue `rmems/Dioscuri-Cloud#54`, Linear issue `RM-77`.
+
+| Prerequisite | Status |
+|---|---|
+| S3 training bucket (`terraform/envs/aws-training`, #47) | Merged PR #67 — **on `main`, not applied** — no live bucket |
+| SageMaker execution role + ECR repo (`terraform/modules/training_execution`, #61) | Merged PR #68 — **on `main`, not instantiated in `terraform/envs/aws-training`, not applied** — no live role/repo |
+| Training image + `providers/aws/training-image-runbook.md` | Same merged PR #68 — runbook and `training/docker/` are on `main`; **image not built/pushed** |
+| Fail-closed bootstrap preflight (`scripts/training-bootstrap.sh`, #62) | Merged PR #71 — script is on `main`; optional once live resources exist; would fail closed today |
+| Tiny training dataset staged in S3 | Not staged — no live bucket exists yet |
+
+Key discipline rules in the record: do not invent live ARNs/URIs; `terraform validate` passing in CI is not a reviewed `terraform plan`; the local container exercise must happen before the paid SageMaker launch is the first real exercise. At launch, the echoed `SAGEMAKER_JOB_NAME` and commit SHA are recorded in this file and in the manifest `notes` so monitor/teardown don't depend on re-deriving the name.
+
+Source: [experiments/aws/sagemaker-training-smoke.md](https://github.com/rmems/Dioscuri-Cloud/blob/main/experiments/aws/sagemaker-training-smoke.md)
+
 ### Historical and Inactive Records
 Records of completed or pivoted experiments are maintained for auditing. For example, the Vultr sprint record documents the transition from GPU execution to serverless inference evaluation [README.md:45-45](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md).
 For details, see **[Vultr Experiment Records](5.4-Vultr-Experiment-Records)**.
@@ -136,7 +152,7 @@ Sources: [README.md:22-31](https://github.com/rmems/Dioscuri-Cloud/blob/main/REA
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `b3f3b6c`*
+*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `fe20c7e`*
 *DeepWiki: https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main*

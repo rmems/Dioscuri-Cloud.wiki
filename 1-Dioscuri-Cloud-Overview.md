@@ -25,6 +25,8 @@ Dioscuri-Cloud is a technical infrastructure lab designed for executing cloud-ba
 
 The repository focuses on high-transparency operations, maintaining a strict cost ledger, documenting provider-specific runbooks, and ensuring all cloud activities are bounded by clear setup and teardown protocols [README.md:7-13](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md).
 
+> **2026-08/09 pivot — cloud AI training setup.** The repo's active program is setting up cloud AI training on student/free credits: object storage, a CUDA training image, GPU nodes, managed training jobs (SageMaker / Azure ML), cost tracking, and an HCP Terraform control plane. Training *implementation* lives in [`rmems/agoge-forger`](https://github.com/rmems/agoge-forger) (Typer CLI `agoge` → `agoge_forger.cli:app`; TRL SFTTrainer + PEFT + bitsandbytes QLoRA); Dioscuri-Cloud owns **reproducible cloud infra, runbooks, and experiment records** — Terraform, cloud jobs, costs, provider runbooks, the training image, S3, and the cost ledger. **Agoge is a separate training repo, not part of this codebase.** Upstream data comes from `synthetic-factory` / `operation-prometheus`. As of this refresh the training path is **infra-first readiness**: CUDA image, S3 bucket env, SageMaker execution role + ECR, and a fail-closed bootstrap preflight are code-complete on `main` but **not applied — no live bucket/role/image exists and no cloud training run has completed** (see [Experiments and Run Records](5-Experiments-and-Run-Records)).
+
 ### System Relationship Diagram
 
 The following diagram illustrates the relationship between the research runtime, the cloud operations layer, and the multi-provider execution targets.
@@ -87,9 +89,9 @@ The repository manages a diverse set of cloud providers, each assigned a specifi
 
 | Provider | Primary Role | Key Services |
 | :--- | :--- | :--- |
-| **Oracle Cloud** | Persistent Free-Tier | ARM Compute, VCN, RAG backends [README.md:44](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
-| **IBM Cloud** | Research & AI | watsonx.ai, Cloud Object Storage [README.md:43](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
-| **AWS / Azure** | Certification Alignment | SageMaker, S3, Azure ML, Blob Storage [README.md:40-41](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
+| **Oracle Cloud** | Free tier (promo credits **exhausted 2026-08-20**) | ARM Compute, VCN, RAG backends [README.md:44](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
+| **IBM Cloud** | Research & AI (promo credits **exhausted 2026-08-20**) | watsonx.ai, Cloud Object Storage [README.md:43](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
+| **AWS / Azure** | **Cloud AI training setup (active)** | SageMaker training jobs, S3 training bucket, ECR, CUDA image, Azure ML, Blob Storage [README.md:40-41](https://github.com/rmems/Dioscuri-Cloud/blob/main/README.md) |
 | **Vultr** | Closeout-Only | Serverless Inference (1.6M+ tokens consumed) [experiments/vultr/2026-05-27-serverless-inference-credit-sprint.md:26](https://github.com/rmems/Dioscuri-Cloud/blob/main/experiments/vultr/2026-05-27-serverless-inference-credit-sprint.md) |
 
 **Provider Selection Logic**
@@ -122,7 +124,7 @@ For a detailed comparison of provider selection criteria and current credit stat
 
 ---
 
-*Last updated: 2026-07-30*
+*Last updated: 2026-09-16*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `b3f3b6c`*
+*Sources: Devin DeepWiki (`rmems/Dioscuri-Cloud` @ `b3f3b6c8`, generated 2026-07-07T15:16:06.975181) · package tip `fe20c7e`*
 *DeepWiki: https://app.devin.ai/wiki/rmems/Dioscuri-Cloud?branch=main*
