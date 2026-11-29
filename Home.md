@@ -79,7 +79,6 @@ See [Getting Started style overview](1-Dioscuri-Cloud-Overview) and [Cost Ledger
 
 ### [Glossary](6-Glossary)
 
-
 ## Sources
 
 - Package: https://github.com/rmems/Dioscuri-Cloud @ `fe20c7e`
@@ -91,5 +90,12 @@ See [Getting Started style overview](1-Dioscuri-Cloud-Overview) and [Cost Ledger
 ---
 
 *Last updated: 2026-09-16*
-*Updated by: Grok Build: Grok 4.5 (high)*
 *Sources: Devin DeepWiki · refreshed to package tip `fe20c7e`*
+
+## Latest documentation refresh
+
+- [HCP credit closeout](2.2-Credit-Inventory-and-Usage-Policy#hcp-credit-closeout)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Dioscuri-Cloud?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/Dioscuri-Cloud/tree/1d7afcf271199588b5526be7e4708e978a6cb8eb)
+
+*Wiki updates by Codex (OpenAI).*
