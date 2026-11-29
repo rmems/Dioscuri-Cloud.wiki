@@ -1,5 +1,9 @@
 # Dioscuri-Cloud
 
+![Two paired cloud shapes over a tidy modular infrastructure grid with small balanced resource blocks](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/Dioscuri-Cloud?branch=main)
 
 Cloud AI training setup lab: object storage, CUDA training image, GPU nodes, managed training jobs (SageMaker / Azure ML), cost tracking, and an HCP Terraform control plane. Training implementation lives in `rmems/agoge-forger` — this repo owns the cloud infra, runbooks, and experiment records. Also: SAAQ experiment ops (core SAAQ lives in `rmems/corinth-canal`), cost tracking, provider evaluations, and runbooks.
